@@ -10,6 +10,7 @@
  *   GET  /api/register-invoice/list?offset&limit&q  what this application raised, with its status now
  *   GET  /api/register-invoice/file?key=          one attachment
  *   POST /api/register-invoice/submit             multipart: id, data (JSON), files[]
+ *   POST /api/register-invoice/delete             {no}: administrators only; AIMS refuses once LedgerTrace has it
  */
 const express = require('express')
 const { protect } = require('../middleware/auth')
@@ -24,6 +25,7 @@ const conf = () => ({ url: process.env.AIMS_URL || 'https://aims.mytrustlab.co.i
 
 // Viewers read the list; everyone else may register an invoice.
 const maySubmit = (req, res, next) => (req.user.role === 'view' ? fail(res, 403, 'Your account is read-only') : next())
+const mayDelete = (req, res, next) => (req.user.role === 'admin' ? next() : fail(res, 403, 'Only an administrator can delete an invoice'))
 
 const fail = (res, status, error, more) => res.status(status).json({ ok: false, error, ...more })
 
@@ -93,6 +95,14 @@ router.post('/submit', maySubmit, express.raw({ type: 'multipart/form-data', lim
   body.append('data', String(form.get('data') || '{}'))
   for (const f of files) body.append('files', f, f.name)
   return pass(res, await ask(res, 'submit', { body, seconds: 120 }))
+}))
+
+router.post('/delete', mayDelete, wrap(async (req, res) => {
+  const body = new FormData()
+  body.append('source', SOURCE)
+  body.append('no', String(req.body?.no || ''))
+  body.append('by', String(req.user.name || req.user.email || ''))
+  return pass(res, await ask(res, 'delete', { body, seconds: 60 }))
 }))
 
 // eslint-disable-next-line no-unused-vars

@@ -10,17 +10,20 @@ import "../modules/registerInvoice/register-invoice";
 // TrustLab application; the invoices are kept in AIMS (backend/src/routes/registerInvoice.routes.js).
 export default function RegisterInvoice() {
   const box = useRef(null);
-  const allowed = canCreate(useCurrentUser());
+  const user = useCurrentUser();
+  const allowed = canCreate(user);
+  const admin = user?.role === "admin";
 
   useEffect(() => {
     const screen = window.RegisterInvoice.mount(box.current, {
       base: `${API_BASE_URL}/register-invoice`,
       app: "TrustComply",
       canSubmit: allowed,
+      canDelete: admin,
       headers: () => ({ Authorization: `Bearer ${getToken()}` }),
     });
     return () => screen.destroy();
-  }, [allowed]);
+  }, [allowed, admin]);
 
   return <div ref={box} />;
 }
