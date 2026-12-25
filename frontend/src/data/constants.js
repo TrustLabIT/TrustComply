@@ -99,6 +99,8 @@ export const NAV = [
   { id: "emp-pt", label: "Professional tax", path: "/emp/pt" },
   { sec: "Medical Statutory Compliance" },
   { id: "medical-licence", label: "Licence", path: "/medical/licence" },
+  { sec: "Payment activity" },
+  { id: "register-invoice", label: "Register invoice", path: "/register-invoice" },
   { sec: "Administration" },
   { id: "settings", label: "Settings & access", path: "/settings" },
 ];

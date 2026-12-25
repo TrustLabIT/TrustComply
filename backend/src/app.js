@@ -15,6 +15,7 @@ const branchConfigRoutes = require("./routes/branchConfig.routes");
 const moduleStoreRoutes = require("./routes/moduleStore.routes");
 const provisioningRoutes = require("./routes/provisioning.routes");
 const loginBrandingRoutes = require("./routes/loginBranding.routes");
+const registerInvoiceRoutes = require("./routes/registerInvoice.routes");
 const { notFound, errorHandler } = require("./middleware/error.middleware");
 
 const app = express();
@@ -59,6 +60,7 @@ app.use("/api/branch-configs", branchConfigRoutes);
 app.use("/api/module-store", moduleStoreRoutes);
 app.use("/api/provisioning", provisioningRoutes);
 app.use("/api/login-branding", loginBrandingRoutes);
+app.use("/api/register-invoice", registerInvoiceRoutes); // invoices kept in AIMS
 
 app.get("/", (req, res) => {
   res.json({ message: "TrustComply API is running" });

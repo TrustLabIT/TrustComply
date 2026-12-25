@@ -17,6 +17,7 @@ import Settings from "./pages/Settings";
 import MedicalLicence from "./pages/MedicalLicence";
 import Accounts from "./pages/Accounts";
 import Secretarial from "./pages/Secretarial";
+import RegisterInvoice from "./pages/RegisterInvoice";
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -53,6 +54,8 @@ export default function App() {
         <Route path="secretarial/:tab" element={<RequireAccess navId="sec-overview"><Secretarial /></RequireAccess>} />
 
         <Route path="medical/licence" element={<MedicalLicence />} />
+
+        <Route path="register-invoice" element={<RegisterInvoice />} />
 
         <Route path="settings" element={<RequireAccess navId="settings"><Settings /></RequireAccess>} />
 
